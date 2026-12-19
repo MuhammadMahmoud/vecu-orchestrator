@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MuhammadMahmoud/vecu-orchestrator/schemas/stack.schema.json",
+  "title": "vECU stack (stack.json)",
+  "type": "object",
+  "required": [
+    "schema",
+    "layers"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vecu-stack/1"
+    },
+    "_comment": {
+      "type": "string"
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "manifest"
+        ],
+        "properties": {
+          "manifest": {
+            "type": "string"
+          },
+          "repo_dir": {
+            "type": "string"
+          },
+          "git": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "default_remote": {
+      "type": "string",
+      "description": "Remote URL used when ~/.vecu/remotes.json has none (gh:, oci:, s3:, dir:)."
+    },
+    "_remote_comment": {
+      "type": "string"
+    }
+  }
+}

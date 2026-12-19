@@ -1,0 +1,68 @@
+{
+  "schema": "vecu-processes/1",
+  "layer": "p1",
+  "processes": [
+    {
+      "id": 300,
+      "name": "apps_partition_mounted",
+      "type": "marker",
+      "spawn": "NO_EXEC",
+      "phase": "7 Apps",
+      "deps": [
+        102
+      ],
+      "waitfor": [
+        "/apps"
+      ],
+      "plan": "",
+      "status": "Not started",
+      "result": "Not run yet"
+    },
+    {
+      "id": 301,
+      "name": "p1-sensor-sim",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "7 Apps",
+      "deps": [
+        300,
+        205
+      ],
+      "waitfor": [],
+      "plan": "Write in step 4",
+      "status": "Not started",
+      "result": "Not run yet",
+      "user": "app"
+    },
+    {
+      "id": 302,
+      "name": "p1-controller",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "7 Apps",
+      "deps": [
+        301
+      ],
+      "waitfor": [],
+      "plan": "Write in step 4",
+      "status": "Not started",
+      "result": "Not run yet",
+      "user": "app"
+    },
+    {
+      "id": 303,
+      "name": "p1-selftest",
+      "type": "process",
+      "spawn": "EXEC_EXPECT_EXIT",
+      "phase": "8 Test",
+      "deps": [
+        302
+      ],
+      "waitfor": [],
+      "plan": "Write in step 4",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Checks every entry reached its expected state, exits 0 on pass."
+    }
+  ]
+}

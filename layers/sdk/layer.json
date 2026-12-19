@@ -1,0 +1,40 @@
+{
+  "schema": "vecu-layer/1",
+  "name": "sdk",
+  "version": "0.1.0",
+  "kind": "toolchain",
+  "description": "Layer 0 (build-only): QNX toolchain file and the shared CMake framework every layer builds with",
+  "requires": [],
+  "host_tools": [
+    "cmake",
+    "qcc"
+  ],
+  "contains_qnx": false,
+  "build": {
+    "cmd": [
+      [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "out/build"
+      ],
+      [
+        "cmake",
+        "--install",
+        "out/build",
+        "--prefix",
+        "out/sdk"
+      ]
+    ],
+    "workdir": ".",
+    "needs_qnx_sdp": false
+  },
+  "artifacts": [
+    {
+      "name": "cmake",
+      "path": "out/sdk/cmake"
+    }
+  ],
+  "_selftest": "Optional, needs the SDP: cmake -S . -B out/build -DVECU_SDK_SELFTEST=ON && ctest --test-dir out/build"
+}

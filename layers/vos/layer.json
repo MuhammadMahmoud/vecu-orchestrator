@@ -1,0 +1,58 @@
+{
+  "schema": "vecu-layer/1",
+  "name": "vos",
+  "version": "0.1.0",
+  "kind": "image",
+  "description": "Layer 2: vOS middleware daemons (broker, health monitor, logging, parameters)",
+  "requires": [
+    {
+      "layer": "bsp-ext",
+      "version": "0.1.0"
+    }
+  ],
+  "host_tools": [
+    "cmake",
+    "qcc",
+    "mkqnx6fsimg"
+  ],
+  "contains_qnx": true,
+  "build": {
+    "cmd": [
+      [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "out/build",
+        "-DCMAKE_TOOLCHAIN_FILE=${VECU_STAGE}/sdk/artifacts/cmake/qnx-aarch64le.cmake",
+        "-DVECU_STAGE=${VECU_STAGE}"
+      ],
+      [
+        "cmake",
+        "--build",
+        "out/build"
+      ],
+      [
+        "cmake",
+        "--install",
+        "out/build",
+        "--prefix",
+        "out"
+      ]
+    ],
+    "workdir": ".",
+    "needs_qnx_sdp": true
+  },
+  "artifacts": [
+    {
+      "name": "vos-fs",
+      "path": "out/images/vos.qnx6",
+      "partition": "vos"
+    }
+  ],
+  "processes": "processes.json",
+  "id_range": [
+    200,
+    299
+  ]
+}

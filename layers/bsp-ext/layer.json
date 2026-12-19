@@ -1,0 +1,68 @@
+{
+  "schema": "vecu-layer/1",
+  "name": "bsp-ext",
+  "version": "0.1.0",
+  "kind": "image",
+  "description": "Layer 1 (first bootable layer): startup, kernel and drivers buildfile, the launcher, board services, disk images",
+  "requires": [
+    {
+      "layer": "sdk",
+      "version": "0.1.0"
+    }
+  ],
+  "host_tools": [
+    "cmake",
+    "mkifs",
+    "mkqnx6fsimg"
+  ],
+  "contains_qnx": true,
+  "build": {
+    "cmd": [
+      [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "out/build",
+        "-DCMAKE_TOOLCHAIN_FILE=${VECU_STAGE}/sdk/artifacts/cmake/qnx-aarch64le.cmake",
+        "-DVECU_STAGE=${VECU_STAGE}"
+      ],
+      [
+        "cmake",
+        "--build",
+        "out/build"
+      ],
+      [
+        "cmake",
+        "--install",
+        "out/build",
+        "--prefix",
+        "out"
+      ]
+    ],
+    "workdir": ".",
+    "needs_qnx_sdp": true
+  },
+  "artifacts": [
+    {
+      "name": "boot-ifs",
+      "path": "out/images/boot.ifs",
+      "partition": "boot"
+    },
+    {
+      "name": "system-fs",
+      "path": "out/images/system.qnx6",
+      "partition": "system"
+    },
+    {
+      "name": "bsp-fs",
+      "path": "out/images/bsp.qnx6",
+      "partition": "bsp"
+    }
+  ],
+  "processes": "processes.json",
+  "id_range": [
+    0,
+    199
+  ]
+}

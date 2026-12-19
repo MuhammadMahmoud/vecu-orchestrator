@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MuhammadMahmoud/vecu-orchestrator/schemas/layer.schema.json",
+  "title": "vECU layer manifest (layer.json)",
+  "description": "Dependencies-only recipe of one layer: what it needs, how to build it, what it produces. No binaries.",
+  "type": "object",
+  "required": [
+    "schema",
+    "name",
+    "version",
+    "description",
+    "requires",
+    "build",
+    "artifacts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vecu-layer/1"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.]+)?$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "requires": {
+      "type": "array",
+      "description": "Other layers this one is built on and boots on top of.",
+      "items": {
+        "type": "object",
+        "required": [
+          "layer",
+          "version"
+        ],
+        "properties": {
+          "layer": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string",
+            "description": "'1.2.3' exact, '>=1.2.3' at least, '*' any"
+          }
+        }
+      }
+    },
+    "host_tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tools the build needs on PATH (documentation; the builder image provides them)."
+    },
+    "contains_qnx": {
+      "type": "boolean",
+      "default": true,
+      "description": "True if the artifacts include QNX binaries: never upload to a public place."
+    },
+    "build": {
+      "type": "object",
+      "required": [
+        "cmd"
+      ],
+      "properties": {
+        "cmd": {
+          "description": "One argv, or a list of argvs run in order. ${VECU_STAGE} is replaced by the folder holding the unpacked lower layers.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "workdir": {
+          "type": "string",
+          "default": "."
+        },
+        "needs_qnx_sdp": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "path"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "description": "Relative to the layer repo."
+          },
+          "partition": {
+            "type": "string",
+            "description": "Flash partition this file is written to (boot, system, bsp, vos, apps...)."
+          }
+        }
+      }
+    },
+    "processes": {
+      "type": "string",
+      "default": "processes.json"
+    },
+    "id_range": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Process ids this layer may use, so ids are unique across the stack. Required for image layers."
+    },
+    "kind": {
+      "enum": [
+        "toolchain",
+        "image"
+      ],
+      "default": "image",
+      "description": "toolchain = build-only (sdk: CMake toolchain and helpers), never flashed or run. image = produces flashable images and processes."
+    }
+  },
+  "if": {
+    "properties": {
+      "kind": {
+        "const": "image"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "id_range"
+    ]
+  }
+}

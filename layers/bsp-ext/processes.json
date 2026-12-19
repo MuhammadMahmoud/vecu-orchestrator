@@ -1,0 +1,267 @@
+{
+  "schema": "vecu-processes/1",
+  "layer": "bsp-ext",
+  "processes": [
+    {
+      "id": 0,
+      "name": "procnto-smp-instr",
+      "type": "process",
+      "spawn": "NO_EXEC",
+      "phase": "1 Kernel and console",
+      "deps": [],
+      "waitfor": [],
+      "plan": "",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Started by the startup program, not by the launcher. Listed so other entries can depend on it."
+    },
+    {
+      "id": 1,
+      "name": "slogger2",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "1 Kernel and console",
+      "deps": [
+        0
+      ],
+      "waitfor": [],
+      "plan": "Port from stock QNX image",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "System logger: start first so every later process can log."
+    },
+    {
+      "id": 2,
+      "name": "devc-pl011",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "1 Kernel and console",
+      "deps": [
+        0
+      ],
+      "waitfor": [
+        "/dev/ser1"
+      ],
+      "plan": "Port from stock QNX image",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Serial console driver for the virt board's PL011 UART."
+    },
+    {
+      "id": 3,
+      "name": "pipe",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "1 Kernel and console",
+      "deps": [
+        0
+      ],
+      "waitfor": [],
+      "plan": "Port from stock QNX image",
+      "status": "Not started",
+      "result": "Not run yet"
+    },
+    {
+      "id": 4,
+      "name": "random",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "1 Kernel and console",
+      "deps": [
+        0
+      ],
+      "waitfor": [
+        "/dev/random"
+      ],
+      "plan": "Port from stock QNX image",
+      "status": "Not started",
+      "result": "Not run yet"
+    },
+    {
+      "id": 5,
+      "name": "devb-virtio",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "2 Storage",
+      "deps": [
+        1
+      ],
+      "waitfor": [
+        "/dev/hd0"
+      ],
+      "plan": "Port from stock QNX image",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "virtio-blk driver: one /dev/hdN per QEMU disk."
+    },
+    {
+      "id": 6,
+      "name": "mount_system",
+      "type": "process",
+      "spawn": "EXEC_EXPECT_EXIT",
+      "phase": "2 Storage",
+      "deps": [
+        5
+      ],
+      "waitfor": [
+        "/dev/hd0"
+      ],
+      "plan": "",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "One-shot: mounts the system partition, then exits 0."
+    },
+    {
+      "id": 7,
+      "name": "system_mounted",
+      "type": "marker",
+      "spawn": "NO_EXEC",
+      "phase": "2 Storage",
+      "deps": [
+        6
+      ],
+      "waitfor": [],
+      "plan": "",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Boot marker: the system partition is mounted."
+    },
+    {
+      "id": 8,
+      "name": "io-sock",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "3 Network",
+      "deps": [
+        7
+      ],
+      "waitfor": [],
+      "plan": "Port from stock QNX image",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Network stack with the virtio-net driver."
+    },
+    {
+      "id": 9,
+      "name": "dhcpcd",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "3 Network",
+      "deps": [
+        8
+      ],
+      "waitfor": [],
+      "plan": "",
+      "status": "Not started",
+      "result": "Not run yet"
+    },
+    {
+      "id": 10,
+      "name": "sshd",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "3 Network",
+      "deps": [
+        9,
+        4
+      ],
+      "waitfor": [],
+      "plan": "",
+      "status": "Not started",
+      "result": "Not run yet"
+    },
+    {
+      "id": 100,
+      "name": "vecu-launcher",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "4 Boot to launcher",
+      "deps": [
+        7
+      ],
+      "waitfor": [],
+      "plan": "Write in step 2",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Starts every entry below in dependency order and reports their state."
+    },
+    {
+      "id": 101,
+      "name": "mount_partitions",
+      "type": "process",
+      "spawn": "EXEC_EXPECT_EXIT",
+      "phase": "4 Boot to launcher",
+      "deps": [
+        100,
+        5
+      ],
+      "waitfor": [
+        "/dev/hd1",
+        "/dev/hd2",
+        "/dev/hd3"
+      ],
+      "plan": "Write in step 2",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Mounts the bsp, vos and apps partitions."
+    },
+    {
+      "id": 102,
+      "name": "bsp_ready",
+      "type": "marker",
+      "spawn": "NO_EXEC",
+      "phase": "4 Boot to launcher",
+      "deps": [
+        101
+      ],
+      "waitfor": [],
+      "plan": "",
+      "status": "Not started",
+      "result": "Not run yet"
+    },
+    {
+      "id": 103,
+      "name": "secpol_load",
+      "type": "process",
+      "spawn": "EXEC_EXPECT_EXIT",
+      "phase": "5 Board services",
+      "deps": [
+        102
+      ],
+      "waitfor": [],
+      "plan": "Write in step 2",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Loads the security policy before services start."
+    },
+    {
+      "id": 104,
+      "name": "hwmon-stub",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "5 Board services",
+      "deps": [
+        103
+      ],
+      "waitfor": [],
+      "plan": "Stub on vECU",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Answers like a hardware monitor that QEMU does not model."
+    },
+    {
+      "id": 105,
+      "name": "safety-island",
+      "type": "process",
+      "spawn": "NO_EXEC",
+      "phase": "5 Board services",
+      "deps": [
+        102
+      ],
+      "waitfor": [],
+      "plan": "NO_EXEC on vECU (HW not modelled)",
+      "status": "Not started",
+      "result": "Not run yet"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MuhammadMahmoud/vecu-orchestrator/schemas/processes.schema.json",
+  "title": "vECU layer process list (processes.json)",
+  "type": "object",
+  "required": [
+    "schema",
+    "layer",
+    "processes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "vecu-processes/1"
+    },
+    "layer": {
+      "type": "string"
+    },
+    "processes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/process"
+      }
+    }
+  },
+  "$defs": {
+    "process": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "spawn",
+        "phase"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Column 'ID'. Unique in the stack, inside the layer's id_range."
+        },
+        "name": {
+          "type": "string",
+          "description": "Column 'Name': binary or marker name."
+        },
+        "type": {
+          "enum": [
+            "process",
+            "marker"
+          ],
+          "default": "process",
+          "description": "process = the launcher starts it; marker = a named boot point others wait for."
+        },
+        "spawn": {
+          "enum": [
+            "EXEC",
+            "EXEC_EXPECT_EXIT",
+            "NO_EXEC"
+          ],
+          "description": "Column 'Spawn': EXEC = start and keep running, EXEC_EXPECT_EXIT = one-shot that must exit 0, NO_EXEC = listed but not started."
+        },
+        "user": {
+          "type": "string",
+          "default": "root"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "deps": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "default": [],
+          "description": "Ids that must be up (or finished) first. Same layer or lower only."
+        },
+        "waitfor": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Paths (e.g. /dev/hd1) the launcher waits to appear before starting it."
+        },
+        "phase": {
+          "type": "string",
+          "description": "Column 'Phase': '<n> <name>', bring-up stage."
+        },
+        "plan": {
+          "type": "string",
+          "default": "",
+          "description": "Column 'Planned action'."
+        },
+        "status": {
+          "enum": [
+            "Not started",
+            "In progress",
+            "Done",
+            "Blocked",
+            "Ask architect"
+          ],
+          "default": "Not started",
+          "description": "Column 'Status' (work tracking)."
+        },
+        "result": {
+          "enum": [
+            "Not run yet",
+            "Running (resident service)",
+            "Done: one-shot (executed and exited)",
+            "Done: storage chain",
+            "Done: network chain",
+            "Done: NO_EXEC (by design)",
+            "Done: NO_EXEC on vECU (HW not modelled)",
+            "Finished, then exited",
+            "In progress",
+            "Failed"
+          ],
+          "default": "Not run yet",
+          "description": "Column 'Category (latest run)'."
+        },
+        "state": {
+          "type": "string",
+          "default": "",
+          "description": "Column 'State / exit': running, exit 0, NO_EXEC..."
+        },
+        "evidence": {
+          "type": "string",
+          "default": "",
+          "description": "Column 'Evidence (log)'."
+        },
+        "root_cause": {
+          "type": "string",
+          "default": ""
+        },
+        "fix_ref": {
+          "type": "string",
+          "default": "",
+          "description": "Column 'Fix reference (commit)'."
+        },
+        "notes": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

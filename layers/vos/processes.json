@@ -1,0 +1,99 @@
+{
+  "schema": "vecu-processes/1",
+  "layer": "vos",
+  "processes": [
+    {
+      "id": 200,
+      "name": "vos_partition_mounted",
+      "type": "marker",
+      "spawn": "NO_EXEC",
+      "phase": "6 vOS",
+      "deps": [
+        102
+      ],
+      "waitfor": [
+        "/vos"
+      ],
+      "plan": "",
+      "status": "Not started",
+      "result": "Not run yet"
+    },
+    {
+      "id": 201,
+      "name": "vos-brokerd",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "6 vOS",
+      "deps": [
+        200,
+        103
+      ],
+      "waitfor": [],
+      "plan": "Write in step 3",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Message broker every other vOS daemon and app talks through."
+    },
+    {
+      "id": 202,
+      "name": "vos-logd",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "6 vOS",
+      "deps": [
+        201
+      ],
+      "waitfor": [],
+      "plan": "Write in step 3",
+      "status": "Not started",
+      "result": "Not run yet"
+    },
+    {
+      "id": 203,
+      "name": "vos-paramd",
+      "type": "process",
+      "spawn": "EXEC_EXPECT_EXIT",
+      "phase": "6 vOS",
+      "deps": [
+        201
+      ],
+      "waitfor": [],
+      "plan": "Write in step 3",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Loads the parameter set, publishes it, exits."
+    },
+    {
+      "id": 204,
+      "name": "vos-sysmond",
+      "type": "process",
+      "spawn": "EXEC",
+      "phase": "6 vOS",
+      "deps": [
+        201,
+        202
+      ],
+      "waitfor": [],
+      "plan": "Write in step 3",
+      "status": "Not started",
+      "result": "Not run yet",
+      "notes": "Health monitor: restarts or reports failed services."
+    },
+    {
+      "id": 205,
+      "name": "vos_ready",
+      "type": "marker",
+      "spawn": "NO_EXEC",
+      "phase": "6 vOS",
+      "deps": [
+        202,
+        203,
+        204
+      ],
+      "waitfor": [],
+      "plan": "",
+      "status": "Not started",
+      "result": "Not run yet"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "vecu-stack/1",
+  "_comment": "Which layers exist and where each layer repo is cloned (repo_dir is relative to this file). The manifests live here for now; they move into each layer repo once those repos are built.",
+  "_remote_comment": "Where finished packages are uploaded and downloaded by default. Must be a PRIVATE repo: the packages contain QNX binaries. Override per machine with ./vorch remote add.",
+  "default_remote": "gh:MuhammadMahmoud/vecu-packages",
+  "layers": {
+    "sdk": {
+      "manifest": "layers/sdk/layer.json",
+      "repo_dir": "../vecu-sdk",
+      "git": "https://github.com/MuhammadMahmoud/vecu-sdk.git"
+    },
+    "bsp-ext": {
+      "manifest": "layers/bsp-ext/layer.json",
+      "repo_dir": "../vecu-bsp-ext",
+      "git": "https://github.com/MuhammadMahmoud/vecu-bsp-ext.git"
+    },
+    "vos": {
+      "manifest": "layers/vos/layer.json",
+      "repo_dir": "../vecu-vos",
+      "git": "https://github.com/MuhammadMahmoud/vecu-vos.git"
+    },
+    "p1": {
+      "manifest": "layers/p1/layer.json",
+      "repo_dir": "../vecu-p1",
+      "git": "https://github.com/MuhammadMahmoud/vecu-p1.git"
+    }
+  }
+}

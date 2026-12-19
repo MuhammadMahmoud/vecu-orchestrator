@@ -1,0 +1,23 @@
+# Everything generated: built images, packages, flash sets, logs.
+# These contain QNX binaries (procnto, libc, drivers): never commit or publish them.
+out/
+dist/
+flash/
+*.vpkg.tar.gz
+
+# QNX-owned files: SDP installs, licences. QNX is not open source.
+qnx800/
+.qnx/
+*.lic
+*.ifs
+*.qnx6
+*.img
+*.bin
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+*.key
