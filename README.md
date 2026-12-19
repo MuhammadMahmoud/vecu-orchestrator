@@ -21,6 +21,8 @@ in Docker.
    +------------+------------+------------+------------+
 ```
 
+**Learning by doing? Follow [docs/ROADMAP.md](docs/ROADMAP.md)**: the stages from setting up WSL to the full vECU, with exercises.
+
 **New here? Read [docs/how-it-works.md](docs/how-it-works.md)** for a guided
 tour of every file and command, and [docs/design.md](docs/design.md) for the
 design decisions and what is still open.
