@@ -289,6 +289,10 @@ your own boot image.
 - **virtio:** QEMU's simple virtual devices (disk, network). The guest needs
   drivers for them: `devb-virtio` for disks, a virtio network driver for
   `io-sock` (QNX 8's network stack).
+- **What QEMU gives us:** [qemu-features.md](qemu-features.md) lists every
+  QEMU feature the layers use (machine type, CPU, GIC, disks, network,
+  console, QMP, debugging, fault injection) with a must-have / nice-to-have /
+  skip call, and how QEMU itself is pinned and recorded.
 
 ### Do it
 
@@ -436,6 +440,11 @@ Boot it directly with QEMU first (no Docker yet):
 qemu-system-aarch64 -machine virt,gic-version=3 -cpu cortex-a57 -smp 2 -m 1G \
   -nographic -kernel out/images/boot.ifs
 ```
+
+Before you rely on `gic-version=3` and an unversioned `virt`, read
+[What to verify first](qemu-features.md#what-to-verify-first): copy the
+`-machine` options from what `mkqnximage --run` generates, and pin a versioned
+machine such as `virt-10.2`.
 
 **3b. Storage and partitions.** Add `system.qnx6` and `bsp.qnx6` with
 `vecu_add_partition`, attach them with `-drive ... -device virtio-blk-device`,
